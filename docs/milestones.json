@@ -1,0 +1,173 @@
+[
+  {
+    "message": "docs: define EcoTwin scope and daily milestones",
+    "review": "Read the official brief. Agree on owners and review dates with your team.",
+    "files": [
+      ".gitignore",
+      "docs/brief.md",
+      "docs/milestones.json",
+      "docs/commit-days.md",
+      "tools/stage_day.py"
+    ]
+  },
+  {
+    "message": "build: pin the simulation and test dependencies",
+    "review": "Create a Python 3.12 environment and verify the installed SUMO version.",
+    "files": [
+      "requirements.txt",
+      "requirements-dev.txt",
+      "twin/__init__.py"
+    ]
+  },
+  {
+    "message": "feat: generate the four-junction street network",
+    "review": "Trace the eight directions of travel through the two-by-two signal grid.",
+    "files": [
+      "scenario/build_network.py",
+      "scenario/city.net.xml",
+      "scenario/routes.rou.xml"
+    ]
+  },
+  {
+    "message": "feat: model directional demand and signal clearance",
+    "review": "Review rush-direction changes and time the minimum green, amber and all-red phases.",
+    "files": [
+      "twin/city.py",
+      "scenario/README.md"
+    ]
+  },
+  {
+    "message": "feat: render the district map and planner dashboard",
+    "review": "From frontend run npm ci and npm run dev. Inspect the base map before connecting SUMO.",
+    "files": [
+      "frontend/package.json",
+      "frontend/package-lock.json",
+      "frontend/tsconfig.json",
+      "frontend/vite.config.ts",
+      "frontend/index.html",
+      "frontend/src/model.ts",
+      "frontend/src/useStream.ts",
+      "frontend/src/CityMap.tsx",
+      "frontend/src/Trend.tsx",
+      "frontend/src/App.tsx",
+      "frontend/src/main.tsx",
+      "frontend/src/styles.css",
+      "frontend/src/DistrictView.tsx",
+      "frontend/src/district.ts",
+      "frontend/src/vehicles.ts",
+      "frontend/src/signals.ts"
+    ]
+  },
+  {
+    "message": "feat: disperse tailpipe emissions over the city grid",
+    "review": "Inject one gram into an interior cell. Inspect the next tick and explain the loss.",
+    "files": [
+      "twin/dispersion.py",
+      "tests/test_physics.py"
+    ]
+  },
+  {
+    "message": "feat: collect live vehicles and emissions from SUMO",
+    "review": "Advance a seeded city, inspect an emitting vehicle and trace its contribution to one grid cell.",
+    "files": [
+      "twin/simulation.py"
+    ]
+  },
+  {
+    "message": "feat: encode traffic observations and phase decisions",
+    "review": "Check the four binary requests and reverse the queued direction at one junction.",
+    "files": [
+      "twin/policy.py"
+    ]
+  },
+  {
+    "message": "feat: wrap the city in a Gymnasium environment",
+    "review": "Inspect the observation shape, decision interval and two reward terms.",
+    "files": [
+      "twin/environment.py"
+    ]
+  },
+  {
+    "message": "feat: stream fixed-time traffic to the live dashboard",
+    "review": "Build the frontend and run ECOTWIN_CONTROLLER=fixed python -m uvicorn twin.api:app. Inspect the moving cars, cells and signals.",
+    "files": [
+      "twin/stream.py",
+      "twin/api.py",
+      "docs/protocol.md"
+    ]
+  },
+  {
+    "message": "test: verify simulation broadcasting and failure cleanup",
+    "review": "Run the stream tests and inspect the single-worker lifecycle.",
+    "files": [
+      "tests/test_stream.py"
+    ]
+  },
+  {
+    "message": "feat: compare controllers on paired demand seeds",
+    "review": "Read the metric definitions. Verify that each controller uses identical held-out traffic requests.",
+    "files": [
+      "twin/evaluate.py"
+    ]
+  },
+  {
+    "message": "feat: train the shared signal policy with clipped PPO",
+    "review": "Run training or review a rollout and validation scores for both learning rates.",
+    "files": [
+      "twin/train.py",
+      "models/README.md"
+    ]
+  },
+  {
+    "message": "model: package trained PPO weights and validation evidence",
+    "review": "Load the checkpoint and run the signal and Gymnasium integration tests.",
+    "files": [
+      "models/ppo.json",
+      "tests/test_simulation.py"
+    ]
+  },
+  {
+    "message": "test: verify learned control in the live map",
+    "review": "Run the API tests and start the server with its default PPO controller. Compare signal activity with the carbon layer.",
+    "files": [
+      "tests/test_api.py"
+    ]
+  },
+  {
+    "message": "report: record held-out simulation outcomes",
+    "review": "Run the benchmark and compare per-seed waits, arrivals, CO\u2082 and hotspot readings.",
+    "files": [
+      "models/evaluation.json",
+      "tests/test_learning.py"
+    ]
+  },
+  {
+    "message": "docs: interpret the emissions and wait tradeoff",
+    "review": "Review the combined reward against the fixed and initial controllers.",
+    "files": [
+      "docs/results.md"
+    ]
+  },
+  {
+    "message": "build: package the simulator and dashboard in Docker",
+    "review": "Build the image, run it locally and watch the charts update.",
+    "files": [
+      "Dockerfile",
+      ".dockerignore"
+    ]
+  },
+  {
+    "message": "feat: launch EcoTwin directly from the Desktop",
+    "review": "Use the launcher and inspect simulator startup and shutdown.",
+    "files": [
+      "Start.command"
+    ]
+  },
+  {
+    "message": "docs: publish the run and demonstration guide",
+    "review": "Run all tests, review the guide, then demonstrate the complete project with your team.",
+    "files": [
+      "README.md"
+    ]
+  }
+]
