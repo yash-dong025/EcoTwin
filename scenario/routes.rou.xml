@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes>
+  <vType id="car" vClass="passenger" emissionClass="HBEFA3/PC_G_EU4" sigma="0.35" accel="2.6" decel="4.5" length="4.8" minGap="2.5" />
+  <route id="W0" edges="W0_SW SW_SE SE_E0" />
+  <route id="E0" edges="E0_SE SE_SW SW_W0" />
+  <route id="W1" edges="W1_NW NW_NE NE_E1" />
+  <route id="E1" edges="E1_NE NE_NW NW_W1" />
+  <route id="S0" edges="S0_SW SW_NW NW_N0" />
+  <route id="N0" edges="N0_NW NW_SW SW_S0" />
+  <route id="S1" edges="S1_SE SE_NE NE_N1" />
+  <route id="N1" edges="N1_NE NE_SE SE_S1" />
+</routes>
